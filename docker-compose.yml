@@ -1,0 +1,38 @@
+version: '29.4.2'
+
+services:
+
+  sistema_igreja:
+    build: ./app
+
+    container_name: igreja_pib
+
+    environment:
+      DB_HOST: banco_igreja
+      DB_NAME: igreja_db
+      DB_USER: aluno
+      DB_PASSWORD: aluno
+
+    depends_on:
+      - banco_igreja
+
+  banco_igreja:
+    image: postgres:15
+
+    container_name: db_igreja
+
+    restart: always
+
+    environment:
+      POSTGRES_DB: igreja_db
+      POSTGRES_USER: aluno
+      POSTGRES_PASSWORD: aluno
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - dados_igreja:/var/lib/postgresql/data
+
+volumes:
+  dados_igreja:
